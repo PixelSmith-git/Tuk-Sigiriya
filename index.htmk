@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ත්‍රීවීලර් ගමන් මිල</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F4F6F4; --card:#FFFFFF; --ink:#13201A; --muted:#5E6A64; --line:#DFE4E0; --field:#F4F6F4;
+  --brand:#0E6B4E; --brand-ink:#FFFFFF; --cta:#FFC400; --cta-ink:#1A1400;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0D1311; --card:#161E1A; --ink:#EAF0EC; --muted:#93A19A; --line:#27312C; --field:#0F1613; --brand:#1D8F6C;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D1311; --card:#161E1A; --ink:#EAF0EC; --muted:#93A19A; --line:#27312C; --field:#0F1613; --brand:#1D8F6C;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Sinhala",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+.bar-in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.bar h1{font-size:1.1rem;margin:0;flex:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-shrink:0}
+.lang button{font:inherit;font-size:.82rem;font-weight:700;padding:6px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer;min-height:34px;min-width:44px}
+.lang button.active{background:var(--brand);color:var(--brand-ink)}
+main{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+h2{display:flex;align-items:center;gap:10px;font-size:1rem;margin:0 0 12px}
+.n{width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:.85rem;flex-shrink:0}
+label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 4px;font-weight:600}
+h2+label,.row label{margin-top:0}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;min-height:50px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--brand);outline:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 14px;min-height:50px;cursor:pointer;margin-top:12px;background:var(--brand);color:var(--brand-ink)}
+.btn.cta{background:var(--cta);color:var(--cta-ink);font-size:1.05rem;min-height:56px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.wa{background:#25D366;color:#06210F}
+.btn:active{opacity:.85}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:inherit;font-size:.85rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.km{background:var(--field);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.km:focus-within{border-color:var(--brand)}
+.km label{margin:0;text-align:center}
+input.big{border:0;background:transparent;text-align:center;font-size:2.4rem;font-weight:700;min-height:64px;padding:2px;font-variant-numeric:tabular-nums}
+.check{display:flex;align-items:center;gap:12px;margin-top:12px;font-weight:600;color:var(--ink);font-size:1rem}
+.check input{width:24px;height:24px;accent-color:var(--brand)}
+.res{background:var(--brand);color:var(--brand-ink);border:0}
+.res .sub,.res .empty{margin:0;color:rgba(255,255,255,.8);font-size:.9rem}
+.price{font-size:3rem;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.rows{margin-top:12px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(255,255,255,.2);font-size:.92rem;font-variant-numeric:tabular-nums}
+.rows div.total{font-weight:700}
+.rows div.profit{font-weight:700;font-size:1.1rem}
+.hidden{display:none}
+#bill,#scan{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;overflow:auto}
+#scan{z-index:30;background:#000;align-items:stretch;flex-direction:column;padding:env(safe-area-inset-top,0px) 14px calc(14px + env(safe-area-inset-bottom,0px));color:#fff}
+#bill.hidden,#scan.hidden{display:none}
+.sheet{background:var(--card);width:100%;max-width:520px;max-height:100%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin:0 0 10px;font-size:1.15rem}
+.ticket{border:1.5px dashed var(--line);border-radius:14px;padding:4px 14px}
+.ticket div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ticket div:last-child{border:0;font-weight:700;font-size:1.25rem}
+.ticket span:last-child{text-align:right;overflow-wrap:anywhere}
+.got{margin:8px 0 0;font-weight:600;color:var(--brand)}
+#vid{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:16px;background:#111}
+#scan .btn.ghost{color:#fff;border-color:#555}
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;z-index:40;font-weight:600;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <h1 data-i18n="title">ත්‍රීවීලර් ගමන් මිල</h1>
+  <div class="lang" role="group" aria-label="Language / භාෂාව"><button type="button" data-lang="si">සිං</button><button type="button" data-lang="en">EN</button></div>
+</div></header>
+<main>
+  <section>
+    <h2><span class="n">1</span><span data-i18n="sec1">ගාස්තුව</span></h2>
+    <div class="row">
+      <div><label for="firstKm" data-i18n="firstKm">පළමු km ගණන</label><input type="number" id="firstKm" inputmode="decimal" min="0.1" step="0.1" placeholder="1.5"></div>
+      <div><label for="base" data-i18n="base">ඒ සඳහා ගාස්තුව (රු.)</label><input type="number" id="base" inputmode="decimal" min="0" step="any" placeholder="200"></div>
+    </div>
+    <label for="perkm" data-i18n="perkm">ඊට පස්සේ km එකකට (රු.)</label>
+    <input type="number" id="perkm" inputmode="decimal" min="0" step="any" placeholder="100">
+    <p class="hint" data-i18n="fareHint">අගයන් ෆෝන් එකේ සුරැකේ.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span><span data-i18n="sec2">යන තැන</span></h2>
+    <label for="from" data-i18n="from">ආරම්භය (හිස් නම් දැන් ඉන්න තැන)</label>
+    <input type="text" id="from" data-i18n-ph="fromPh" placeholder="උදා: Sigiriya" autocomplete="off">
+    <label for="to" data-i18n="to">ගමනාන්තය</label>
+    <input type="text" id="to" data-i18n-ph="toPh" placeholder="උදා: Dambulla Cave Temple" autocomplete="off">
+    <div class="chips" id="chips"></div>
+    <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener" data-i18n="mapBtn">Google Maps එකේ දුර බලන්න</a>
+    <p class="hint" data-i18n="locHint">Maps එකේ පෙන්වන km පහළ km field එකට ලියන්න.</p>
+    <details>
+      <summary data-i18n="coordSum">Coordinates වලින් ආසන්න දුර</summary>
+      <label for="ca" data-i18n="ca">ආරම්භය (lat,lng)</label>
+      <input type="text" id="ca" placeholder="7.9570,80.7603" inputmode="text">
+      <label for="cb" data-i18n="cb">ගමනාන්තය (lat,lng)</label>
+      <input type="text" id="cb" placeholder="7.8567,80.6492" inputmode="text">
+      <button class="btn ghost" id="estBtn" type="button" data-i18n="estBtn">ආසන්න දුර ගණනය කරන්න</button>
+      <p class="hint" data-i18n="coordHint">කෙලින් දුර × 1.35 ඇස්තමේන්තුවක්. Maps km වඩා නිවැරදියි.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span><span data-i18n="sec3">දුර</span></h2>
+    <div class="km"><label for="km" data-i18n="km">එක් පැත්තකට km</label><input type="number" id="km" class="big" inputmode="decimal" min="0" step="0.1" placeholder="0" autocomplete="off"></div>
+    <label for="min" data-i18n="min">එක් පැත්තකට විනාඩි</label>
+    <input type="number" id="min" inputmode="numeric" min="0" step="1" data-i18n-ph="minPh" placeholder="හිස් = 30 km/h">
+    <label class="check"><input type="checkbox" id="back" checked><span data-i18n="back">ආපසු එනවා (යන එන ගණන්)</span></label>
+  </section>
+
+  <section class="res" id="res" aria-live="polite">
+    <p class="empty" id="empty" data-i18n="empty">km එකක් ඇතුළත් කළාම මිල මෙතන පෙනේ.</p>
+    <div id="out" class="hidden">
+      <p class="sub" data-i18n="finalPrice">අවසාන මිල</p>
+      <div class="price" id="price">රු. 0</div>
+      <p class="sub" id="line"></p>
+      <div class="rows">
+        <div><span id="lbl-base"></span><span id="r-base"></span></div>
+        <div><span id="lbl-extra"></span><span id="r-extra"></span></div>
+        <div><span data-i18n="fuel">ඉන්ධන</span><span id="r-fuel"></span></div>
+        <div><span data-i18n="oth">නඩත්තුව සහ වෙනත්</span><span id="r-oth"></span></div>
+        <div><span data-i18n="time">ඔයාගේ වෙලාව</span><span id="r-time"></span></div>
+        <div class="total"><span data-i18n="cost">මුළු පිරිවැය</span><span id="r-cost"></span></div>
+        <div class="profit"><span data-i18n="profit">ලාභය</span><span id="r-profit"></span></div>
+      </div>
+      <a class="btn cta" id="bookBtn" href="#" target="_blank" rel="noopener" data-i18n="rideBtn">🚀 Ride එක පටන් ගන්න (Google Maps)</a>
+      <button class="btn ghost" id="endBtn" type="button" style="color:#fff;border-color:rgba(255,255,255,.5)" data-i18n="endBtn">✅ Trip එක අවසන් කරන්න</button>
+    </div>
+  </section>
+
+  <section>
+    <details style="margin-top:0">
+      <summary data-i18n="setSum">සැකසුම් (පිරිවැය, වැටුප, පණිවිඩය)</summary>
+      <div class="row" style="margin-top:8px">
+        <div><label for="s-fuel" data-i18n="sFuel">ඉන්ධන මිල රු/ලීටර්</label><input type="number" id="s-fuel" inputmode="decimal" step="any"></div>
+        <div><label for="s-kmpl" data-i18n="sKmpl">km/l</label><input type="number" id="s-kmpl" inputmode="decimal" step="any"></div>
+        <div><label for="s-maint" data-i18n="sMaint">නඩත්තුව රු/km</label><input type="number" id="s-maint" inputmode="decimal" step="any"></div>
+        <div><label for="s-other" data-i18n="sOther">වෙනත් රු/දවස</label><input type="number" id="s-other" inputmode="decimal" step="any"></div>
+        <div><label for="s-daykm" data-i18n="sDaykm">දවසක සාමාන්‍ය km</label><input type="number" id="s-daykm" inputmode="decimal" step="any"></div>
+        <div><label for="s-wage" data-i18n="sWage">දවසක වැටුප රු</label><input type="number" id="s-wage" inputmode="decimal" step="any"></div>
+        <div><label for="s-hours" data-i18n="sHours">වැඩ පැය / දවස</label><input type="number" id="s-hours" inputmode="decimal" step="any"></div>
+        <div><label for="s-stop" data-i18n="sStop">නැවතුමට විනාඩි</label><input type="number" id="s-stop" inputmode="decimal" step="any"></div>
+      </div>
+      <label for="d-name" data-i18n="sName">ඔයාගේ නම</label>
+      <input type="text" id="d-name" autocomplete="off">
+      <label for="d-phone" data-i18n="sPhone">ඔයාගේ WhatsApp අංකය</label>
+      <input type="text" id="d-phone" inputmode="tel" placeholder="07X XXX XXXX" autocomplete="off">
+      <label for="d-tpl" data-i18n="sTpl">Trip අවසන් පණිවිඩය</label>
+      <textarea id="d-tpl" data-i18n-ph="sTplPh"></textarea>
+      <p class="hint" data-i18n="tplHint">{to} {km} {price} {name} {phone} භාවිතා කරන්න.</p>
+      <button class="btn ghost" id="resetBtn" type="button" data-i18n="resetBtn">පෙරනිමි අගයන් නැවත දාන්න</button>
+    </details>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<div id="bill" class="hidden" role="dialog" aria-modal="true" aria-labelledby="billTitle">
+  <div class="sheet">
+    <h3 id="billTitle" data-i18n="billTitle">ගමන් බිල්පත</h3>
+    <div class="ticket" id="ticket"></div>
+    <label for="custNo" data-i18n="custLbl">පාරිභෝගිකයාගේ WhatsApp අංකය</label>
+    <input type="text" id="custNo" inputmode="tel" placeholder="07X XXX XXXX" autocomplete="off">
+    <button class="btn ghost" id="scanBtn" type="button" data-i18n="scanBtn">📷 අංකය නැත්නම් Customer ගේ QR scan කරන්න</button>
+    <p class="got hidden" id="got"></p>
+    <a class="btn wa" id="sendBill" href="#" target="_blank" rel="noopener" data-i18n="sendBtn">WhatsApp බිල යවන්න</a>
+    <button class="btn cta" id="newTrip" type="button" data-i18n="newTrip">🔄 අලුත් trip එකක්</button>
+    <button class="btn ghost" id="closeBill" type="button" data-i18n="closeBtn">වසන්න</button>
+  </div>
+</div>
+
+<div id="scan" class="hidden" role="dialog" aria-modal="true" aria-label="QR scan">
+  <p id="scanMsg" style="margin:12px 0;font-weight:600" data-i18n="scanMsg">Customer ගේ WhatsApp QR එක camera එකට පෙන්වන්න.</p>
+  <video id="vid" playsinline muted></video>
+  <canvas id="cv" class="hidden"></canvas>
+  <label class="btn" style="cursor:pointer;margin-top:12px"><span data-i18n="photoBtn">📷 Photo එකක් ගහලා / තෝරලා scan කරන්න</span><input type="file" id="photo" accept="image/*" capture="environment" class="hidden"></label>
+  <button class="btn ghost" id="scanClose" type="button" data-i18n="cancelBtn">අවලංගු කරන්න</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---------- i18n ---------- */
+const T = {
+  si: {
+    title: "ත්‍රීවීලර් ගමන් මිල",
+    sec1: "ගාස්තුව", firstKm: "පළමු km ගණන", base: "ඒ සඳහා ගාස්තුව (රු.)",
+    perkm: "ඊට පස්සේ km එකකට (රු.)", fareHint: "අගයන් ෆෝන් එකේ සුරැකේ.",
+    sec2: "යන තැන", from: "ආරම්භය (හිස් නම් දැන් ඉන්න තැන)", fromPh: "උදා: Sigiriya",
+    to: "ගමනාන්තය", toPh: "උදා: Dambulla Cave Temple",
+    mapBtn: "Google Maps එකේ දුර බලන්න", locHint: "Maps එකේ පෙන්වන km පහළ km field එකට ලියන්න.",
+    coordSum: "Coordinates වලින් ආසන්න දුර", ca: "ආරම්භය (lat,lng)", cb: "ගමනාන්තය (lat,lng)",
+    estBtn: "ආසන්න දුර ගණනය කරන්න", coordHint: "කෙලින් දුර × 1.35 ඇස්තමේන්තුවක්. Maps km වඩා නිවැරදියි.",
+    sec3: "දුර", km: "එක් පැත්තකට km", min: "එක් පැත්තකට විනාඩි", minPh: "හිස් = 30 km/h",
+    back: "ආපසු එනවා (යන එන ගණන්)", empty: "km එකක් ඇතුළත් කළාම මිල මෙතන පෙනේ.",
+    finalPrice: "අවසාන මිල", fuel: "ඉන්ධන", oth: "නඩත්තුව සහ වෙනත්", time: "ඔයාගේ වෙලාව",
+    cost: "මුළු පිරිවැය", profit: "ලාභය", rideBtn: "🚀 Ride එක පටන් ගන්න (Google Maps)",
+    endBtn: "✅ Trip එක අවසන් කරන්න",
+    setSum: "සැකසුම් (පිරිවැය, වැටුප, පණිවිඩය)", resetBtn: "පෙරනිමි අගයන් නැවත දාන්න",
+    sFuel: "ඉන්ධන මිල රු/ලීටර්", sKmpl: "km/l", sMaint: "නඩත්තුව රු/km", sOther: "වෙනත් රු/දවස",
+    sDaykm: "දවසක සාමාන්‍ය km", sWage: "දවසක වැටුප රු", sHours: "වැඩ පැය / දවස", sStop: "නැවතුමට විනාඩි",
+    sName: "ඔයාගේ නම", sPhone: "ඔයාගේ WhatsApp අංකය", sTpl: "Trip අවසන් පණිවිඩය",
+    sTplPh: "හිස් නම් පෙරනිමි පණිවිඩය යවයි", tplHint: "{to} {km} {price} {name} {phone} භාවිතා කරන්න.",
+    defTpl: "ස්තූතියි! ඔබේ ගමන අවසන්. ගමන: {to} ({km} km). මුළු මුදල: {price}. නැවත හමුවෙමු! {name} {phone}",
+    rs: "රු. ", first: "පළමු", extra: "අමතර", alertLL: "lat,lng දෙකම නිවැරදිව ඇතුළත් කරන්න. උදා: 7.9570,80.7603",
+    billTitle: "ගමන් බිල්පත", billHead: "🧾 ත්‍රීවීලර් බිල්පත", billDate: "දිනය", billFrom: "සිට", billTo: "දක්වා", billKm: "දුර", billTotal: "මුළු මුදල",
+    custLbl: "පාරිභෝගිකයාගේ WhatsApp අංකය", scanBtn: "📷 අංකය නැත්නම් Customer ගේ QR scan කරන්න",
+    sendBtn: "WhatsApp බිල යවන්න", newTrip: "🔄 අලුත් trip එකක්", closeBtn: "වසන්න",
+    scanMsg: "Customer ගේ WhatsApp QR එක camera එකට පෙන්වන්න.", photoBtn: "📷 Photo එකක් ගහලා / තෝරලා scan කරන්න", cancelBtn: "අවලංගු කරන්න",
+    camFail: "Camera open වුණේ නැහැ. පහළ Photo බොත්තමෙන් QR එකේ ෆොටෝ එකක් ගන්න.",
+    gotNo: "අංකය ලැබුණා: ", gotLink: "Customer ගේ chat එක ලැබුණා. ඔබද්දී පණිවිඩය copy වෙනවා, chat එකේ paste කරන්න.",
+    badQr: "මේ QR එක WhatsApp QR එකක් නෙවෙයි. නැවත උත්සාහ කරන්න.", copied: "පණිවිඩය copy කළා, paste කරන්න ✓", noQr: "Photo එකේ QR එක හොයාගන්න බැරි වුණා. QR එක අස්සේ සම්පූර්ණයෙන්ම, ලැප්පෙන ලෙස නැවත ගන්න.", noLib: "QR scan library එක load වුණේ නැහැ. අන්තර්ජාලය බලා page එක නැවත open කරන්න.", secure: "(File එක ෆෝන් එකේම open කළොත් camera වැටෙන්නේ නැහැ.)", tapSend: "QR එක ලැබුණා. 'WhatsApp බිල යවන්න' ඔබන්න, chat එක open වෙනවා."
+  },
+  en: {
+    title: "Three-Wheeler Trip Price",
+    sec1: "Fare", firstKm: "First km count", base: "Fare for that (Rs.)",
+    perkm: "After that, per km (Rs.)", fareHint: "Values are saved on this phone.",
+    sec2: "Route", from: "Start (empty = current location)", fromPh: "e.g. Sigiriya",
+    to: "Destination", toPh: "e.g. Dambulla Cave Temple",
+    mapBtn: "Check distance on Google Maps", locHint: "Enter the km shown in Maps into the km field below.",
+    coordSum: "Approximate distance from coordinates", ca: "Start (lat,lng)", cb: "Destination (lat,lng)",
+    estBtn: "Calculate approximate distance", coordHint: "Straight distance × 1.35 estimate. Maps km is more accurate.",
+    sec3: "Distance", km: "km one way", min: "Minutes one way", minPh: "empty = 30 km/h",
+    back: "Return trip (round trip)", empty: "Enter km and the price appears here.",
+    finalPrice: "Final price", fuel: "Fuel", oth: "Maintenance & other", time: "Your time",
+    cost: "Total cost", profit: "Profit", rideBtn: "🚀 Start Ride (Google Maps)",
+    endBtn: "✅ End trip",
+    setSum: "Settings (cost, wage, message)", resetBtn: "Reset to defaults",
+    sFuel: "Fuel price Rs/litre", sKmpl: "km/l", sMaint: "Maintenance Rs/km", sOther: "Other Rs/day",
+    sDaykm: "Average km/day", sWage: "Wage Rs/day", sHours: "Work hours/day", sStop: "Stop minutes",
+    sName: "Your name", sPhone: "Your WhatsApp number", sTpl: "End trip message",
+    sTplPh: "Empty = default message is sent", tplHint: "Use {to} {km} {price} {name} {phone}.",
+    defTpl: "Thank you! Your trip is complete. Trip: {to} ({km} km). Total: {price}. See you again! {name} {phone}",
+    rs: "Rs. ", first: "First", extra: "Extra", alertLL: "Enter both lat,lng correctly. e.g. 7.9570,80.7603",
+    billTitle: "Trip bill", billHead: "🧾 Three-wheeler bill", billDate: "Date", billFrom: "From", billTo: "To", billKm: "Distance", billTotal: "Total",
+    custLbl: "Customer’s WhatsApp number", scanBtn: "📷 No number? Scan customer’s QR",
+    sendBtn: "Send bill on WhatsApp", newTrip: "🔄 New trip", closeBtn: "Close",
+    scanMsg: "Show the customer’s WhatsApp QR to the camera.", photoBtn: "📷 Take or pick a photo to scan", cancelBtn: "Cancel",
+    camFail: "Camera could not open. Use the Photo button below to take a picture of the QR.",
+    gotNo: "Number received: ", gotLink: "Customer’s chat received. The message is copied when you tap send, paste it in the chat.",
+    badQr: "This is not a WhatsApp QR. Please try again.", copied: "Message copied, paste it ✓", noQr: "No QR found in the photo. Retake it with the whole QR visible and sharp.", noLib: "QR scan library did not load. Check the internet and reopen the page.", secure: "(Camera does not work when the file is opened directly from the phone.)", tapSend: "QR received. Tap Send bill on WhatsApp to open the chat."
+  }
+};
+
+let LANG = "si";
+try { LANG = localStorage.getItem("tw_lang") || "si"; } catch (e) {}
+if (!T[LANG]) LANG = "si";
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (T[LANG][k] !== undefined) el.textContent = T[LANG][k]; });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; if (T[LANG][k] !== undefined) el.placeholder = T[LANG][k]; });
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === LANG));
+  calc();
+}
+
+/* ---------- settings ---------- */
+const COST = ["fuel","kmpl","maint","other","daykm","wage","hours","stop"];
+const DEF = {firstKm:1.5, base:200, perkm:100, fuel:424, kmpl:20, maint:8, other:500, daykm:150, wage:4000, hours:8, stop:10};
+let S = Object.assign({}, DEF);
+try { const s = localStorage.getItem("tw_fare_settings"); if (s) S = Object.assign({}, DEF, JSON.parse(s)); } catch (e) {}
+function save(){ try { localStorage.setItem("tw_fare_settings", JSON.stringify(S)); } catch (e) {} }
+function rs(n){ return T[LANG].rs + Math.round(n).toLocaleString("en-US"); }
+function fillAll(){
+  $("firstKm").value = S.firstKm; $("base").value = S.base; $("perkm").value = S.perkm;
+  COST.forEach(k => { $("s-" + k).value = S[k]; });
+}
+
+/* ---------- links ---------- */
+function mapsUrl(nav){
+  const to = $("to").value.trim(), from = $("from").value.trim();
+  let u = "https://www.google.com/maps/dir/?api=1&travelmode=driving" + (nav ? "&dir_action=navigate" : "") + "&destination=" + encodeURIComponent(to || "");
+  if (from) u += "&origin=" + encodeURIComponent(from);
+  return u;
+}
+function updateLinks(){ $("mapLink").href = mapsUrl(false); $("bookBtn").href = mapsUrl(true); }
+
+/* ---------- calculation ---------- */
+var LAST = null;
+function lineText(tKm, fk, extraKm, tMin){
+  if (LANG === "si"){
+    return extraKm > 0
+      ? tKm.toFixed(1) + " km = " + fk + " km ගාස්තුව " + rs(S.base) + " + " + extraKm.toFixed(1) + " km × " + rs(S.perkm) + " · " + Math.round(tMin) + " විනාඩි"
+      : tKm.toFixed(1) + " km — පළමු " + fk + " km ගාස්තුව · " + Math.round(tMin) + " විනාඩි";
+  }
+  return extraKm > 0
+    ? tKm.toFixed(1) + " km = " + fk + " km fare " + rs(S.base) + " + " + extraKm.toFixed(1) + " km × " + rs(S.perkm) + " · " + Math.round(tMin) + " min"
+    : tKm.toFixed(1) + " km — first " + fk + " km fare · " + Math.round(tMin) + " min";
+}
+function calc(){
+  updateLinks();
+  const km = parseFloat($("km").value);
+  if (!(km > 0)) { $("empty").classList.remove("hidden"); $("out").classList.add("hidden"); return; }
+  const back = $("back").checked ? 2 : 1;
+  let min = parseFloat($("min").value);
+  if (!(min > 0)) min = km / 30 * 60;
+  const tKm = km * back, tMin = min * back + S.stop;
+  const fk = S.firstKm > 0 ? S.firstKm : 1.5;
+  const extraKm = Math.max(0, tKm - fk);
+  const basePart = Math.min(tKm, fk) > 0 ? S.base : 0;
+  const extraPart = extraKm * S.perkm;
+  const price = Math.round(basePart + extraPart);
+  const fuel = tKm / S.kmpl * S.fuel;
+  const oth = tKm * (S.maint + S.other / S.daykm);
+  const time = tMin / 60 * (S.wage / S.hours);
+  const cost = fuel + oth + time;
+  $("price").textContent = rs(price);
+  $("line").textContent = lineText(tKm, fk, extraKm, tMin);
+  $("lbl-base").textContent = T[LANG].first + " " + fk + " km";
+  $("lbl-extra").textContent = T[LANG].extra + " " + extraKm.toFixed(1) + " km × " + rs(S.perkm);
+  $("r-base").textContent = rs(basePart);
+  $("r-extra").textContent = rs(extraPart);
+  $("r-fuel").textContent = rs(fuel);
+  $("r-oth").textContent = rs(oth);
+  $("r-time").textContent = rs(time);
+  $("r-cost").textContent = rs(cost);
+  $("r-profit").textContent = rs(price - cost);
+  LAST = {price, tKm, to: $("to").value.trim(), from: $("from").value.trim()};
+  $("empty").classList.add("hidden"); $("out").classList.remove("hidden");
+}
+
+/* ---------- coordinates estimate ---------- */
+function parseLL(s){ const m = String(s).match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/); return m ? {lat:+m[1], lng:+m[2]} : null; }
+function hav(a, b){
+  const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r;
+  const h = Math.sin(dLa/2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo/2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+$("estBtn").addEventListener("click", () => {
+  const a = parseLL($("ca").value), b = parseLL($("cb").value);
+  if (!a || !b) { alert(T[LANG].alertLL); return; }
+  const km = hav(a, b) * 1.35;
+  $("km").value = km.toFixed(1); $("min").value = Math.round(km / 30 * 60);
+  calc();
+});
+
+/* ---------- inputs ---------- */
+[["firstKm","firstKm"],["base","base"],["perkm","perkm"]].forEach(([id,k]) => {
+  $(id).addEventListener("input", e => {
+    const v = parseFloat(e.target.value);
+    const ok = k === "firstKm" ? v > 0 : v >= 0;
+    if (!isNaN(v) && ok) { S[k] = v; save(); calc(); }
+  });
+});
+COST.forEach(k => $("s-" + k).addEventListener("input", e => { const v = parseFloat(e.target.value); if (v > 0) { S[k] = v; save(); calc(); } }));
+$("resetBtn").addEventListener("click", () => { S = Object.assign({}, DEF); save(); fillAll(); calc(); });
+["from","to","km","min","back"].forEach(id => $(id).addEventListener("input", calc));
+["Dambulla Cave Temple","Pidurangala Rock","Habarana","Minneriya National Park","Polonnaruwa","Kandalama"].forEach(p => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = p;
+  b.addEventListener("click", () => { $("to").value = p; calc(); });
+  $("chips").appendChild(b);
+});
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  LANG = b.dataset.lang; try { localStorage.setItem("tw_lang", LANG); } catch (e) {} applyLang();
+}));
+
+/* ---------- driver info ---------- */
+let D = {name:"", phone:"", tpl:""};
+try { const d = localStorage.getItem("tw_driver"); if (d) D = Object.assign(D, JSON.parse(d)); } catch (e) {}
+[["d-name","name"],["d-phone","phone"],["d-tpl","tpl"]].forEach(([id,k]) => {
+  $(id).value = D[k];
+  $(id).addEventListener("input", e => { D[k] = e.target.value; try { localStorage.setItem("tw_driver", JSON.stringify(D)); } catch (x) {} });
+});
+
+/* ---------- toast ---------- */
+function toast(m){ const e = $("toast"); e.textContent = m; e.classList.remove("hidden"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add("hidden"), 2600); }
+
+/* ---------- end trip bill ---------- */
+let CUST_LINK = "";
+function normNo(s){
+  let d = String(s).replace(/\D/g, "");
+  if (!d) return "";
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("0")) d = "94" + d.slice(1);
+  else if (d.length === 9) d = "94" + d;
+  return d;
+}
+function stamp(){ const n = new Date(); return n.toLocaleDateString("en-GB") + " " + n.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"}); }
+function billMsg(){
+  if (!LAST) return "";
+  const t = T[LANG], tpl = (D.tpl || "").trim() || t.defTpl;
+  const thanks = tpl.replace(/\{to\}/g, LAST.to || "-").replace(/\{km\}/g, LAST.tKm.toFixed(1)).replace(/\{price\}/g, rs(LAST.price)).replace(/\{name\}/g, D.name).replace(/\{phone\}/g, D.phone).replace(/\s+/g, " ").trim();
+  const lines = [t.billHead, t.billDate + ": " + stamp()];
+  if (LAST.from) lines.push(t.billFrom + ": " + LAST.from);
+  if (LAST.to) lines.push(t.billTo + ": " + LAST.to);
+  lines.push(t.billKm + ": " + LAST.tKm.toFixed(1) + " km", t.billTotal + ": " + rs(LAST.price), "", thanks);
+  return lines.join("\n");
+}
+function updateSend(){
+  const no = normNo($("custNo").value), a = $("sendBill");
+  if (no) a.href = "https://wa.me/" + no + "?text=" + encodeURIComponent(billMsg());
+  else if (CUST_LINK) a.href = CUST_LINK + (CUST_LINK.indexOf("?") < 0 ? "?" : "&") + "text=" + encodeURIComponent(billMsg());
+  else a.href = "https://wa.me/?text=" + encodeURIComponent(billMsg());
+}
+function renderBill(){
+  if (!LAST) return;
+  const t = T[LANG], rows = [[t.billDate, stamp()]];
+  if (LAST.from) rows.push([t.billFrom, LAST.from]);
+  if (LAST.to) rows.push([t.billTo, LAST.to]);
+  rows.push([t.billKm, LAST.tKm.toFixed(1) + " km"], [t.billTotal, rs(LAST.price)]);
+  $("ticket").innerHTML = "";
+  rows.forEach(r => { const d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span"); a.textContent = r[0]; b.textContent = r[1]; d.append(a, b); $("ticket").appendChild(d); });
+  updateSend();
+}
+function openBill(){ renderBill(); $("bill").classList.remove("hidden"); }
+function closeBill(){ $("bill").classList.add("hidden"); }
+$("endBtn").addEventListener("click", openBill);
+$("closeBill").addEventListener("click", closeBill);
+$("bill").addEventListener("click", e => { if (e.target === $("bill")) closeBill(); });
+$("custNo").addEventListener("input", () => { CUST_LINK = ""; $("got").classList.add("hidden"); updateSend(); });
+$("sendBill").addEventListener("click", () => {
+  if (!normNo($("custNo").value) && CUST_LINK) {
+    try { navigator.clipboard.writeText(billMsg()).then(() => toast(T[LANG].copied)); } catch (e) {}
+  }
+});
+$("newTrip").addEventListener("click", () => {
+  ["to","km","min","custNo"].forEach(id => { $(id).value = ""; });
+  CUST_LINK = ""; $("got").classList.add("hidden"); closeBill(); calc(); window.scrollTo({top:0, behavior:"smooth"});
+});
+
+/* ---------- customer QR scan ---------- */
+let stream = null, scanning = false, lastQR = "";
+function gotScan(text){
+  const t = T[LANG], s = String(text);
+  let no = "";
+  const m1 = s.match(/wa\.me\/\+?(\d{8,15})/), m2 = s.match(/phone=\+?(\d{8,15})/), m3 = s.match(/TEL[^:\n]*:\s*(\+?[\d\s-]{8,20})/i), m4 = s.match(/^(?:tel:)?\s*(\+?[\d\s-]{9,20})\s*$/i);
+  const raw = (m1 && m1[1]) || (m2 && m2[1]) || (m3 && m3[1]) || (m4 && m4[1]) || "";
+  if (raw) no = normNo(raw);
+  const link = s.match(/https?:\/\/(?:[\w.-]*whatsapp\.com|wa\.me)\/\S*/i);
+  if (no) { $("custNo").value = no; CUST_LINK = ""; $("got").textContent = t.gotNo + "+" + no; }
+  else if (link) { CUST_LINK = link[0]; $("custNo").value = ""; $("got").textContent = t.gotLink; }
+  else { toast(t.badQr + " (" + s.slice(0, 40) + ")"); return false; }
+  $("got").classList.remove("hidden"); updateSend(); autoOpen(); return true;
+}
+function autoOpen(){
+  const msg = billMsg(), no = normNo($("custNo").value);
+  let url;
+  if (no) url = "https://wa.me/" + no + "?text=" + encodeURIComponent(msg);
+  else { url = CUST_LINK + (CUST_LINK.indexOf("?") < 0 ? "?" : "&") + "text=" + encodeURIComponent(msg); try { navigator.clipboard.writeText(msg); } catch (e) {} }
+  $("sendBill").href = url;
+  let w = null;
+  try { w = window.open(url, "_blank"); } catch (e) {}
+  if (!w) toast(T[LANG].tapSend);
+}
+function stopScan(){
+  scanning = false;
+  if (stream) { stream.getTracks().forEach(x => x.stop()); stream = null; }
+  $("scan").classList.add("hidden");
+}
+function decode(src, w, h){
+  const c = $("cv"); c.width = w; c.height = h;
+  const x = c.getContext("2d", {willReadFrequently:true});
+  x.drawImage(src, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h);
+  return window.jsQR ? jsQR(d.data, w, h, {inversionAttempts:"attemptBoth"}) : null;
+}
+function tick(){
+  if (!scanning) return;
+  const v = $("vid");
+  if (v.readyState >= 2 && v.videoWidth) {
+    const r = decode(v, v.videoWidth, v.videoHeight);
+    if (r && r.data && r.data !== lastQR) { lastQR = r.data; if (gotScan(r.data)) { stopScan(); return; } setTimeout(() => { lastQR = ""; }, 2500); }
+  }
+  requestAnimationFrame(tick);
+}
+async function startScan(){
+  $("scan").classList.remove("hidden");
+  $("scanMsg").textContent = T[LANG].scanMsg;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+    const v = $("vid"); v.srcObject = stream; await v.play(); scanning = true; tick();
+  } catch (e) { $("scanMsg").textContent = T[LANG].camFail + " " + T[LANG].secure; }
+}
+$("scanBtn").addEventListener("click", startScan);
+$("scanClose").addEventListener("click", stopScan);
+$("photo").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = async () => {
+    let text = "";
+    try { if (window.BarcodeDetector) { const bd = new BarcodeDetector({formats:["qr_code"]}); const f = await bd.detect(img); if (f && f[0]) text = f[0].rawValue; } } catch (e) {}
+    if (!text) { for (const mx of [1600, 1000, 600]) { const sc = Math.min(1, mx / Math.max(img.width, img.height)); const r = decode(img, Math.round(img.width * sc), Math.round(img.height * sc)); if (r && r.data) { text = r.data; break; } } }
+    URL.revokeObjectURL(url);
+    if (text) { if (gotScan(text)) stopScan(); }
+    else toast((window.jsQR || window.BarcodeDetector) ? T[LANG].noQr : T[LANG].noLib);
+  };
+  img.src = url; e.target.value = "";
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { stopScan(); closeBill(); } });
+
+/* ---------- init ---------- */
+fillAll();
+applyLang();
+</script>
+</body>
+</html>
