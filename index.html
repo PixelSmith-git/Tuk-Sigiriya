@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';document.head.appendChild(s)"></script>
 <style>
 :root{
   box-sizing:border-box;
-  padding-bottom:env(safe-area-inset-bottom,0px);
   --bg:#F4F6F4; --card:#FFFFFF; --ink:#13201A; --muted:#5E6A64; --line:#DFE4E0; --field:#F4F6F4;
   --brand:#0E6B4E; --brand-ink:#FFFFFF; --cta:#FFC400; --cta-ink:#1A1400;
 }
@@ -28,6 +28,7 @@
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Sinhala",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55}
+body.locked{overflow:hidden}
 .bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
 .bar-in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .bar h1{font-size:1.1rem;margin:0;flex:1}
@@ -51,6 +52,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input[type=checkbox]:
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.wa{background:#25D366;color:#06210F}
 .btn:active{opacity:.85}
+a.btn[aria-disabled="true"]{pointer-events:none;opacity:.55}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;font:inherit;font-size:.85rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer}
@@ -145,7 +147,7 @@ input.big{border:0;background:transparent;text-align:center;font-size:2.4rem;fon
         <div class="total"><span data-i18n="cost">මුළු පිරිවැය</span><span id="r-cost"></span></div>
         <div class="profit"><span data-i18n="profit">ලාභය</span><span id="r-profit"></span></div>
       </div>
-      <a class="btn cta" id="bookBtn" href="#" target="_blank" rel="noopener" data-i18n="rideBtn">🚀 Ride එක පටන් ගන්න (Google Maps)</a>
+      <a class="btn cta" id="bookBtn" href="#" target="_blank" rel="noopener" data-i18n="rideBtn" aria-disabled="true">🚀 Ride එක පටන් ගන්න (Google Maps)</a>
       <button class="btn ghost" id="endBtn" type="button" style="color:#fff;border-color:rgba(255,255,255,.5)" data-i18n="endBtn">✅ Trip එක අවසන් කරන්න</button>
     </div>
   </section>
@@ -191,7 +193,7 @@ input.big{border:0;background:transparent;text-align:center;font-size:2.4rem;fon
   </div>
 </div>
 
-<div id="scan" class="hidden" role="dialog" aria-modal="true" aria-label="QR scan">
+<div id="scan" class="hidden" role="dialog" aria-modal="true" data-i18n-aria="scanTitle">
   <p id="scanMsg" style="margin:12px 0;font-weight:600" data-i18n="scanMsg">Customer ගේ WhatsApp QR එක camera එකට පෙන්වන්න.</p>
   <video id="vid" playsinline muted></video>
   <canvas id="cv" class="hidden"></canvas>
@@ -228,6 +230,7 @@ const T = {
     billTitle: "ගමන් බිල්පත", billHead: "🧾 ත්‍රීවීලර් බිල්පත", billDate: "දිනය", billFrom: "සිට", billTo: "දක්වා", billKm: "දුර", billTotal: "මුළු මුදල",
     custLbl: "පාරිභෝගිකයාගේ WhatsApp අංකය", scanBtn: "📷 අංකය නැත්නම් Customer ගේ QR scan කරන්න",
     sendBtn: "WhatsApp බිල යවන්න", newTrip: "🔄 අලුත් trip එකක්", closeBtn: "වසන්න",
+    scanTitle: "QR ස්කෑන්",
     scanMsg: "Customer ගේ WhatsApp QR එක camera එකට පෙන්වන්න.", photoBtn: "📷 Photo එකක් ගහලා / තෝරලා scan කරන්න", cancelBtn: "අවලංගු කරන්න",
     camFail: "Camera open වුණේ නැහැ. පහළ Photo බොත්තමෙන් QR එකේ ෆොටෝ එකක් ගන්න.",
     gotNo: "අංකය ලැබුණා: ", gotLink: "Customer ගේ chat එක ලැබුණා. ඔබද්දී පණිවිඩය copy වෙනවා, chat එකේ paste කරන්න.",
@@ -257,6 +260,7 @@ const T = {
     billTitle: "Trip bill", billHead: "🧾 Three-wheeler bill", billDate: "Date", billFrom: "From", billTo: "To", billKm: "Distance", billTotal: "Total",
     custLbl: "Customer’s WhatsApp number", scanBtn: "📷 No number? Scan customer’s QR",
     sendBtn: "Send bill on WhatsApp", newTrip: "🔄 New trip", closeBtn: "Close",
+    scanTitle: "QR scan",
     scanMsg: "Show the customer’s WhatsApp QR to the camera.", photoBtn: "📷 Take or pick a photo to scan", cancelBtn: "Cancel",
     camFail: "Camera could not open. Use the Photo button below to take a picture of the QR.",
     gotNo: "Number received: ", gotLink: "Customer’s chat received. The message is copied when you tap send, paste it in the chat.",
@@ -272,6 +276,7 @@ function applyLang(){
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (T[LANG][k] !== undefined) el.textContent = T[LANG][k]; });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; if (T[LANG][k] !== undefined) el.placeholder = T[LANG][k]; });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { const k = el.dataset.i18nAria; if (T[LANG][k] !== undefined) el.setAttribute("aria-label", T[LANG][k]); });
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === LANG));
   calc();
 }
@@ -286,16 +291,30 @@ function rs(n){ return T[LANG].rs + Math.round(n).toLocaleString("en-US"); }
 function fillAll(){
   $("firstKm").value = S.firstKm; $("base").value = S.base; $("perkm").value = S.perkm;
   COST.forEach(k => { $("s-" + k).value = S[k]; });
+  $("from").value = S.from || "";
+  $("to").value = S.to || "";
 }
 
 /* ---------- links ---------- */
 function mapsUrl(nav){
   const to = $("to").value.trim(), from = $("from").value.trim();
-  let u = "https://www.google.com/maps/dir/?api=1&travelmode=driving" + (nav ? "&dir_action=navigate" : "") + "&destination=" + encodeURIComponent(to || "");
+  if (!to) return "https://www.google.com/maps";
+  let u = "https://www.google.com/maps/dir/?api=1&travelmode=driving" + (nav ? "&dir_action=navigate" : "") + "&destination=" + encodeURIComponent(to);
   if (from) u += "&origin=" + encodeURIComponent(from);
   return u;
 }
-function updateLinks(){ $("mapLink").href = mapsUrl(false); $("bookBtn").href = mapsUrl(true); }
+function updateLinks(){
+  const hasTo = $("to").value.trim().length > 0;
+  $("mapLink").href = mapsUrl(false);
+  const bookA = $("bookBtn");
+  if (hasTo) {
+    bookA.href = mapsUrl(true);
+    bookA.removeAttribute("aria-disabled");
+  } else {
+    bookA.href = "#";
+    bookA.setAttribute("aria-disabled", "true");
+  }
+}
 
 /* ---------- calculation ---------- */
 var LAST = null;
@@ -312,7 +331,7 @@ function lineText(tKm, fk, extraKm, tMin){
 function calc(){
   updateLinks();
   const km = parseFloat($("km").value);
-  if (!(km > 0)) { $("empty").classList.remove("hidden"); $("out").classList.add("hidden"); return; }
+  if (!(km > 0)) { LAST = null; $("empty").classList.remove("hidden"); $("out").classList.add("hidden"); return; }
   const back = $("back").checked ? 2 : 1;
   let min = parseFloat($("min").value);
   if (!(min > 0)) min = km / 30 * 60;
@@ -322,9 +341,12 @@ function calc(){
   const basePart = Math.min(tKm, fk) > 0 ? S.base : 0;
   const extraPart = extraKm * S.perkm;
   const price = Math.round(basePart + extraPart);
-  const fuel = tKm / S.kmpl * S.fuel;
-  const oth = tKm * (S.maint + S.other / S.daykm);
-  const time = tMin / 60 * (S.wage / S.hours);
+  const kmpl  = S.kmpl  > 0 ? S.kmpl  : 1;
+  const daykm = S.daykm > 0 ? S.daykm : 1;
+  const hours = S.hours > 0 ? S.hours : 1;
+  const fuel = tKm / kmpl * S.fuel;
+  const oth = tKm * (S.maint + S.other / daykm);
+  const time = tMin / 60 * (S.wage / hours);
   const cost = fuel + oth + time;
   $("price").textContent = rs(price);
   $("line").textContent = lineText(tKm, fk, extraKm, tMin);
@@ -352,7 +374,8 @@ $("estBtn").addEventListener("click", () => {
   const a = parseLL($("ca").value), b = parseLL($("cb").value);
   if (!a || !b) { alert(T[LANG].alertLL); return; }
   const km = hav(a, b) * 1.35;
-  $("km").value = km.toFixed(1); $("min").value = Math.round(km / 30 * 60);
+  $("km").value = km.toFixed(1);
+  if (!(parseFloat($("min").value) > 0)) $("min").value = Math.round(km / 30 * 60);
   calc();
 });
 
@@ -366,10 +389,13 @@ $("estBtn").addEventListener("click", () => {
 });
 COST.forEach(k => $("s-" + k).addEventListener("input", e => { const v = parseFloat(e.target.value); if (v > 0) { S[k] = v; save(); calc(); } }));
 $("resetBtn").addEventListener("click", () => { S = Object.assign({}, DEF); save(); fillAll(); calc(); });
-["from","to","km","min","back"].forEach(id => $(id).addEventListener("input", calc));
+["from","to"].forEach(id => $(id).addEventListener("input", e => { S[id] = e.target.value; save(); calc(); }));
+["km","min"].forEach(id => $(id).addEventListener("input", calc));
+$("back").addEventListener("change", calc);
+$("back").addEventListener("input", calc);
 ["Dambulla Cave Temple","Pidurangala Rock","Habarana","Minneriya National Park","Polonnaruwa","Kandalama"].forEach(p => {
   const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = p;
-  b.addEventListener("click", () => { $("to").value = p; calc(); });
+  b.addEventListener("click", () => { $("to").value = p; S.to = p; save(); calc(); });
   $("chips").appendChild(b);
 });
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
@@ -409,8 +435,10 @@ function billMsg(){
   return lines.join("\n");
 }
 function updateSend(){
-  const no = normNo($("custNo").value), a = $("sendBill");
-  if (no) a.href = "https://wa.me/" + no + "?text=" + encodeURIComponent(billMsg());
+  const a = $("sendBill");
+  if (!LAST) { a.href = "#"; return; }
+  const no = normNo($("custNo").value);
+  if (no.length >= 10) a.href = "https://wa.me/" + no + "?text=" + encodeURIComponent(billMsg());
   else if (CUST_LINK) a.href = CUST_LINK + (CUST_LINK.indexOf("?") < 0 ? "?" : "&") + "text=" + encodeURIComponent(billMsg());
   else a.href = "https://wa.me/?text=" + encodeURIComponent(billMsg());
 }
@@ -424,8 +452,16 @@ function renderBill(){
   rows.forEach(r => { const d = document.createElement("div"), a = document.createElement("span"), b = document.createElement("span"); a.textContent = r[0]; b.textContent = r[1]; d.append(a, b); $("ticket").appendChild(d); });
   updateSend();
 }
-function openBill(){ renderBill(); $("bill").classList.remove("hidden"); }
-function closeBill(){ $("bill").classList.add("hidden"); }
+function openBill(){
+  renderBill();
+  document.body.classList.add("locked");
+  $("bill").classList.remove("hidden");
+  $("custNo").focus();
+}
+function closeBill(){
+  document.body.classList.remove("locked");
+  $("bill").classList.add("hidden");
+}
 $("endBtn").addEventListener("click", openBill);
 $("closeBill").addEventListener("click", closeBill);
 $("bill").addEventListener("click", e => { if (e.target === $("bill")) closeBill(); });
@@ -447,26 +483,35 @@ function gotScan(text){
   let no = "";
   const m1 = s.match(/wa\.me\/\+?(\d{8,15})/), m2 = s.match(/phone=\+?(\d{8,15})/), m3 = s.match(/TEL[^:\n]*:\s*(\+?[\d\s-]{8,20})/i), m4 = s.match(/^(?:tel:)?\s*(\+?[\d\s-]{9,20})\s*$/i);
   const raw = (m1 && m1[1]) || (m2 && m2[1]) || (m3 && m3[1]) || (m4 && m4[1]) || "";
-  if (raw) no = normNo(raw);
+  if (raw) { const n = normNo(raw); if (n.length >= 10) no = n; }
+  
   const link = s.match(/https?:\/\/(?:[\w.-]*whatsapp\.com|wa\.me)\/\S*/i);
-  if (no) { $("custNo").value = no; CUST_LINK = ""; $("got").textContent = t.gotNo + "+" + no; }
-  else if (link) { CUST_LINK = link[0]; $("custNo").value = ""; $("got").textContent = t.gotLink; }
-  else { toast(t.badQr + " (" + s.slice(0, 40) + ")"); return false; }
-  $("got").classList.remove("hidden"); updateSend(); autoOpen(); return true;
-}
-function autoOpen(){
-  const msg = billMsg(), no = normNo($("custNo").value);
-  let url;
-  if (no) url = "https://wa.me/" + no + "?text=" + encodeURIComponent(msg);
-  else { url = CUST_LINK + (CUST_LINK.indexOf("?") < 0 ? "?" : "&") + "text=" + encodeURIComponent(msg); try { navigator.clipboard.writeText(msg); } catch (e) {} }
-  $("sendBill").href = url;
-  let w = null;
-  try { w = window.open(url, "_blank"); } catch (e) {}
-  if (!w) toast(T[LANG].tapSend);
+
+  // මෙතනදි wa.me/qr/ ලින්ක් එකත් අල්ලගන්නවා
+  if (no) { 
+    $("custNo").value = no; 
+    CUST_LINK = ""; 
+    $("got").textContent = t.gotNo + "+" + no; 
+  } else if (link) { 
+    CUST_LINK = link[0]; 
+    $("custNo").value = ""; 
+    $("got").textContent = t.gotLink; 
+  } else { 
+    toast(t.badQr + " (" + s.slice(0, 40) + ")"); 
+    return false; 
+  }
+  
+  $("got").classList.remove("hidden");
+  updateSend();
+  $("sendBill").classList.add("cta");
+  $("sendBill").scrollIntoView({block:"center", behavior:"smooth"});
+  toast(t.tapSend);
+  return true;
 }
 function stopScan(){
   scanning = false;
   if (stream) { stream.getTracks().forEach(x => x.stop()); stream = null; }
+  document.body.classList.remove("locked");
   $("scan").classList.add("hidden");
 }
 function decode(src, w, h){
@@ -478,14 +523,21 @@ function decode(src, w, h){
 }
 function tick(){
   if (!scanning) return;
+  if (!window.jsQR) { $("scanMsg").textContent = T[LANG].noLib; stopScan(); return; }
   const v = $("vid");
   if (v.readyState >= 2 && v.videoWidth) {
-    const r = decode(v, v.videoWidth, v.videoHeight);
-    if (r && r.data && r.data !== lastQR) { lastQR = r.data; if (gotScan(r.data)) { stopScan(); return; } setTimeout(() => { lastQR = ""; }, 2500); }
+    const sc = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight));
+    const r = decode(v, Math.round(v.videoWidth * sc), Math.round(v.videoHeight * sc));
+    if (r && r.data && r.data !== lastQR) {
+      lastQR = r.data;
+      if (gotScan(r.data)) { stopScan(); return; }
+      setTimeout(() => { lastQR = ""; }, 2500);
+    }
   }
   requestAnimationFrame(tick);
 }
 async function startScan(){
+  document.body.classList.add("locked");
   $("scan").classList.remove("hidden");
   $("scanMsg").textContent = T[LANG].scanMsg;
   try {
@@ -496,12 +548,24 @@ async function startScan(){
 $("scanBtn").addEventListener("click", startScan);
 $("scanClose").addEventListener("click", stopScan);
 $("photo").addEventListener("change", e => {
-  const f = e.target.files && e.target.files[0]; if (!f) return;
-  const img = new Image(), url = URL.createObjectURL(f);
+  const file = e.target.files && e.target.files[0]; if (!file) return;
+  const img = new Image(), url = URL.createObjectURL(file);
   img.onload = async () => {
     let text = "";
-    try { if (window.BarcodeDetector) { const bd = new BarcodeDetector({formats:["qr_code"]}); const f = await bd.detect(img); if (f && f[0]) text = f[0].rawValue; } } catch (e) {}
-    if (!text) { for (const mx of [1600, 1000, 600]) { const sc = Math.min(1, mx / Math.max(img.width, img.height)); const r = decode(img, Math.round(img.width * sc), Math.round(img.height * sc)); if (r && r.data) { text = r.data; break; } } }
+    try {
+      if (window.BarcodeDetector) {
+        const bd = new BarcodeDetector({formats:["qr_code"]});
+        const faces = await bd.detect(img);
+        if (faces && faces[0]) text = faces[0].rawValue;
+      }
+    } catch (e) {}
+    if (!text) {
+      for (const mx of [1600, 1000, 600]) {
+        const sc = Math.min(1, mx / Math.max(img.width, img.height));
+        const r = decode(img, Math.round(img.width * sc), Math.round(img.height * sc));
+        if (r && r.data) { text = r.data; break; }
+      }
+    }
     URL.revokeObjectURL(url);
     if (text) { if (gotScan(text)) stopScan(); }
     else toast((window.jsQR || window.BarcodeDetector) ? T[LANG].noQr : T[LANG].noLib);
